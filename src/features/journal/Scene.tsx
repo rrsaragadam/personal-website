@@ -12,6 +12,8 @@ import {
   Vignette,
 } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
+import { Headlamp } from '@/features/sky/Headlamp'
+import { SkyClock } from '@/features/sky/SkyClock'
 import { CameraRig } from './CameraRig'
 import { Journal } from './Journal'
 import { Outdoors } from './Outdoors'
@@ -30,8 +32,10 @@ export function Scene() {
           gl.toneMappingExposure = 1
         }}
       >
+        <SkyClock />
         <Suspense fallback={null}>
           <Outdoors />
+          <Headlamp surface={() => 0.03} range={8} power={0.06} />
           <Journal />
           <Props />
           <CameraRig />

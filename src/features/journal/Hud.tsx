@@ -1,7 +1,8 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mountain, X } from 'lucide-react'
 import { PROFILE } from '@/content/profile'
+import { useSite } from '@/features/site/useSite'
 import { SPREADS } from './spreads'
 import { SECTIONS } from './sections'
 import { useJournal } from './useJournal'
@@ -11,6 +12,7 @@ import { useJournal } from './useJournal'
 export function Hud() {
   const spread = useJournal((s) => s.spread)
   const { next, prev, close, open, go } = useJournal()
+  const showMap = useSite((s) => s.showMap)
   const section = [...SECTIONS].reverse().find((s) => spread >= s.spread)
 
   const btn =
@@ -26,6 +28,14 @@ export function Hud() {
           {spread === 0 ? 'Field log · vol. 07' : (section?.title ?? 'Index')}
         </p>
       </header>
+
+      <button
+        onClick={showMap}
+        className="fixed bottom-6 left-6 z-20 flex items-center gap-2 rounded-full bg-black/25 px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] text-white/90 uppercase backdrop-blur-md transition duration-300 ease-(--ease-out-soft) hover:scale-[1.03] hover:bg-black/40 md:bottom-8 md:left-10"
+      >
+        <Mountain strokeWidth={1.5} className="size-4" />
+        Back to the trail
+      </button>
 
       <footer className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-center gap-3 pb-6 md:pb-8">
         {spread === 0 ? (

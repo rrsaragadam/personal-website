@@ -2,14 +2,23 @@
 
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { useFrame, useLoader } from '@react-three/fiber'
+import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
+import { live } from '@/features/sky/live'
 import { canvas } from './canvas'
 
-// A picnic table in a pine forest on a late summer afternoon: the forest
-// is a real photographed sky and treeline (Poly Haven, CC0) that lights
-// everything, and the sun comes through the canopy in shifting patches.
+// A picnic table in a pine forest: the forest is a real photographed sky
+// and treeline (Poly Haven, CC0) that lights everything, and the sun comes
+// through the canopy in shifting patches. Both follow the visitor's own
+// sky: warm at golden hour, grey under cloud, near dark at night.
 export function Outdoors() {
+  const scene = useThree((s) => s.scene)
+  useFrame(() => {
+    const p = live.palette
+    const day = 1 - p.night * 0.94
+    scene.environmentIntensity = 0.6 * day * (1 - p.gloom * 0.3)
+    scene.backgroundIntensity = 0.9 * day * (1 - p.gloom * 0.25)
+  })
   return (
     <>
       <Environment
@@ -53,6 +62,8 @@ function Table() {
   )
 }
 
+const WARM = new THREE.Color('#ffe6bf')
+
 // Sunlight through leaves: a spotlight projecting a soft canopy pattern,
 // swaying slowly as if in a breeze.
 function Canopy() {
@@ -87,6 +98,9 @@ function Canopy() {
   useFrame(({ clock }) => {
     const l = light.current
     if (!l) return
+    const p = live.palette
+    l.intensity = 320 * Math.min(1, p.sunIntensity / 2.4)
+    l.color.copy(p.sun).lerp(WARM, 0.5)
     const t = clock.elapsedTime
     l.target.position.set(
       Math.sin(t * 0.35) * 0.05,
