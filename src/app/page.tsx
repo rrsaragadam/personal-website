@@ -3,6 +3,12 @@
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Adventure } from '@/features/eggs/Adventure'
+import { HikingGame } from '@/features/eggs/HikingGame'
+import { Toast } from '@/features/eggs/Toast'
+import { useEggs } from '@/features/eggs/useEggs'
+import { useSecrets } from '@/features/eggs/useSecrets'
+import { Guestbook } from '@/features/guestbook/Guestbook'
 import { Hud } from '@/features/journal/Hud'
 import { useSky } from '@/features/sky/useSky'
 import { useSite } from '@/features/site/useSite'
@@ -24,7 +30,10 @@ const Scene = dynamic(
 export default function Home() {
   const view = useSite((s) => s.view)
   useEffect(() => useSky.getState().start(), [])
+  const game = useEggs((s) => s.game)
+  const adventure = useEggs((s) => s.adventure)
   useTrailInput(view === 'map')
+  useSecrets()
 
   return (
     <main className="h-svh overflow-hidden">
@@ -49,6 +58,12 @@ export default function Home() {
           )}
         </motion.div>
       </AnimatePresence>
+      <AnimatePresence>
+        {game && <HikingGame key="game" />}
+        {adventure && view === 'map' && <Adventure key="adventure" />}
+      </AnimatePresence>
+      <Guestbook />
+      <Toast />
     </main>
   )
 }

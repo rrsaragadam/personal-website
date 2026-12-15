@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { useEggs } from '@/features/eggs/useEggs'
 import { useTrail, walkTo } from './useTrail'
 import { nearest, WAYPOINTS } from './waypoints'
 
@@ -39,6 +40,9 @@ export function useTrailInput(enabled: boolean) {
       settle()
     }
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input, textarea')) return
+      const eggs = useEggs.getState()
+      if (eggs.game || eggs.adventure) return
       const t = useTrail.getState().target
       const ahead = WAYPOINTS.find((w) => w.t > t + 0.005)
       const behind = [...WAYPOINTS].reverse().find((w) => w.t < t - 0.005)
