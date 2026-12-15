@@ -1,7 +1,8 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Flame } from 'lucide-react'
+import { useGuestbook } from '@/features/guestbook/useGuestbook'
 import { useSite } from '@/features/site/useSite'
 import { SummitStamp } from './SummitStamp'
 import { km, metres, pointAt } from './trail'
@@ -13,6 +14,7 @@ import { nearest } from './waypoints'
 export function Sign() {
   const waypoint = useTrail((s) => nearest(s.progress, 0.035))
   const openJournal = useSite((s) => s.openJournal)
+  const logs = useGuestbook((s) => s.logs)
 
   return (
     <div className="pointer-events-none fixed top-1/2 left-6 z-10 -translate-y-1/2 md:left-10">
@@ -44,18 +46,34 @@ export function Sign() {
                 <li key={n}>{n}</li>
               ))}
             </ul>
-            <button
-              onClick={() => openJournal(waypoint.spread)}
-              className="group mt-5 flex items-center gap-2 rounded-full bg-[#2a2318] px-4 py-2 text-sm text-[#f3ecdc] transition duration-300 ease-(--ease-out-soft) hover:scale-[1.03]"
-            >
-              {waypoint.id === 'summit'
-                ? 'Open the whole journal'
-                : 'Read this page'}
-              <ArrowRight
-                strokeWidth={1.5}
-                className="size-4 transition duration-300 ease-(--ease-out-soft) group-hover:translate-x-0.5"
-              />
-            </button>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => openJournal(waypoint.spread)}
+                className="group flex items-center gap-2 rounded-full bg-[#2a2318] px-4 py-2 text-sm text-[#f3ecdc] transition duration-300 ease-(--ease-out-soft) hover:scale-[1.03]"
+              >
+                {waypoint.id === 'summit'
+                  ? 'Open the whole journal'
+                  : 'Read this page'}
+                <ArrowRight
+                  strokeWidth={1.5}
+                  className="size-4 transition duration-300 ease-(--ease-out-soft) group-hover:translate-x-0.5"
+                />
+              </button>
+              {waypoint.id === 'summit' && (
+                <button
+                  onClick={() => useGuestbook.getState().setOpen(true)}
+                  className="flex items-center gap-2 rounded-full border border-[#2a2318]/20 px-4 py-2 text-sm transition duration-300 ease-(--ease-out-soft) hover:scale-[1.03] hover:bg-[#2a2318]/5"
+                >
+                  <Flame strokeWidth={1.5} className="size-4 text-[#c2613a]" />
+                  Add a log
+                  {logs > 0 && (
+                    <span className="font-mono text-[10px] tracking-[0.15em] text-[#2a2318]/50">
+                      {logs.toLocaleString()}
+                    </span>
+                  )}
+                </button>
+              )}
+            </div>
           </motion.article>
         )}
       </AnimatePresence>

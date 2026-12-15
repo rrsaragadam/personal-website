@@ -1,10 +1,11 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, Mountain, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Leaf, Mountain, X } from 'lucide-react'
 import { PROFILE } from '@/content/profile'
 import { useSite } from '@/features/site/useSite'
 import { SPREADS } from './spreads'
 import { SECTIONS } from './sections'
+import { useBookmarks } from './useBookmarks'
 import { useJournal } from './useJournal'
 
 // The only interface outside the journal: a name, a whisper of a hint and
@@ -13,6 +14,8 @@ export function Hud() {
   const spread = useJournal((s) => s.spread)
   const { next, prev, close, open, go } = useJournal()
   const showMap = useSite((s) => s.showMap)
+  const pressed = useBookmarks((s) => s.spreads.includes(spread))
+  const toggleLeaf = useBookmarks((s) => s.toggle)
   const section = [...SECTIONS].reverse().find((s) => spread >= s.spread)
 
   const btn =
@@ -36,6 +39,20 @@ export function Hud() {
         <Mountain strokeWidth={1.5} className="size-4" />
         Back to the trail
       </button>
+
+      {spread > 0 && (
+        <button
+          onClick={() => toggleLeaf(spread)}
+          aria-pressed={pressed}
+          className="fixed right-6 bottom-6 z-20 flex items-center gap-2 rounded-full bg-black/25 px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] text-white/90 uppercase backdrop-blur-md transition duration-300 ease-(--ease-out-soft) hover:scale-[1.03] hover:bg-black/40 md:right-10 md:bottom-8"
+        >
+          <Leaf
+            strokeWidth={1.5}
+            className={`size-4 transition duration-300 ${pressed ? 'fill-[#d9922e] text-[#d9922e]' : ''}`}
+          />
+          {pressed ? 'Leaf pressed here' : 'Press a leaf here'}
+        </button>
+      )}
 
       <footer className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-center gap-3 pb-6 md:pb-8">
         {spread === 0 ? (

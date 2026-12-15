@@ -3,6 +3,7 @@
 import { NotebookPen } from 'lucide-react'
 import { PROFILE } from '@/content/profile'
 import { SkyChip } from '@/features/sky/SkyChip'
+import { SoundToggle } from '@/features/sound/SoundToggle'
 import { useSite } from '@/features/site/useSite'
 import { Profile } from './Profile'
 import { Sign } from './Sign'
@@ -34,6 +35,7 @@ export function MapHud() {
             <NotebookPen strokeWidth={1.5} className="size-4" />
             Journal
           </button>
+          <SoundToggle />
           <SkyChip />
         </div>
       </header>

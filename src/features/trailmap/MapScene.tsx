@@ -11,6 +11,7 @@ import {
   Vignette,
 } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
+import { Constellation } from '@/features/eggs/Constellation'
 import { Headlamp } from '@/features/sky/Headlamp'
 import { SkyClock } from '@/features/sky/SkyClock'
 import { SkyDome } from '@/features/sky/SkyDome'
@@ -46,6 +47,7 @@ export function MapScene() {
         <SkyClock />
         <Suspense fallback={null}>
           <SkyDome />
+          <Constellation />
           <SkyLights focus={focus} shadowSize={28} distance={60} fog={0.0065} />
           <Terrain />
           <Lake />

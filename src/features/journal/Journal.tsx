@@ -9,6 +9,8 @@ import { useJournal } from './useJournal'
 import { paintedTexture } from './canvas'
 import { kraft } from './ink'
 import type { Spot } from './pages/types'
+import { PressedLeaf } from './PressedLeaf'
+import { useBookmarks } from './useBookmarks'
 
 // The page block under the printed leaves: forty-odd blank pages that sit
 // on the right when closed and shift left as you read.
@@ -20,6 +22,8 @@ export function Journal() {
   const spread = useJournal((s) => s.spread)
   const { go, next, prev, open } = useJournal.getState()
   const [hoverCover, setHoverCover] = useState(false)
+  const bookmarks = useBookmarks((s) => s.spreads)
+  useEffect(() => useBookmarks.getState().restore(), [])
 
   // Stagger multi-page jumps so the leaves fan over one after another.
   const previous = useRef(spread)
@@ -124,6 +128,10 @@ export function Journal() {
           />
         )
       })}
+
+      {bookmarks.map((b, i) => (
+        <PressedLeaf key={b} spread={b} slot={i} />
+      ))}
 
       <Staples
         height={BLOCK + 0.006 + LEAVES.length * 0.0022}
