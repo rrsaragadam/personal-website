@@ -4,11 +4,12 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { live } from '@/features/sky/live'
-import { heightAt, SUMMIT } from './terrain'
+import { heightAt } from './terrain'
 
-const AT = { x: SUMMIT.x - 1.6, z: SUMMIT.z + 1.4 }
+// On the flat col below the summit block, just off the trail.
+const AT = { x: 1.2, z: -18.2 }
 
-// Camp just below the summit: a tent and a fire that's only lit once the
+// Camp on the col below the summit: a tent and a fire that's only lit once the
 // light goes.
 export function Camp() {
   const fire = useRef<THREE.PointLight>(null)

@@ -17,6 +17,7 @@ import { SkyDome } from '@/features/sky/SkyDome'
 import { SkyLights } from '@/features/sky/SkyLights'
 import { Weather } from '@/features/sky/Weather'
 import { Camp } from './Camp'
+import { Summit } from './Summit'
 import { Forest } from './Forest'
 import { Hiker } from './Hiker'
 import { Lake } from './Lake'
@@ -53,6 +54,7 @@ export function MapScene() {
           <Pins />
           <Hiker />
           <Camp />
+          <Summit />
           <Weather area={170} cloudHeight={24} />
           <Headlamp surface={heightAt} range={45} />
           <MapCamera focus={focus} />

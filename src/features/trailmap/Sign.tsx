@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { useSite } from '@/features/site/useSite'
+import { SummitStamp } from './SummitStamp'
 import { km, metres, pointAt } from './trail'
 import { useTrail } from './useTrail'
 import { nearest } from './waypoints'
@@ -30,6 +31,7 @@ export function Sign() {
               style={{ backgroundColor: waypoint.color }}
               aria-hidden
             />
+            {waypoint.id === 'summit' && <SummitStamp />}
             <p className="font-mono text-[10px] tracking-[0.22em] text-[#2a2318]/55 uppercase">
               {waypoint.label} · km {km(waypoint.t).toFixed(1)} ·{' '}
               {metres(pointAt(waypoint.t).y).toLocaleString()} m

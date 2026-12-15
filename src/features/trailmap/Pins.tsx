@@ -26,14 +26,19 @@ function Pin({ waypoint }: { waypoint: Waypoint }) {
 
   return (
     <group position={[p.x, p.y, p.z]}>
-      <mesh position={[0.25, 0.55, 0]} castShadow>
-        <cylinderGeometry args={[0.035, 0.045, 1.1, 6]} />
-        <meshStandardMaterial color="#6b4a2e" roughness={0.9} />
-      </mesh>
-      <mesh position={[0.48, 0.92, 0]} castShadow>
-        <boxGeometry args={[0.44, 0.24, 0.02]} />
-        <meshStandardMaterial color={waypoint.color} roughness={0.8} />
-      </mesh>
+      {/* The summit has its cairn and flags instead of a signpost. */}
+      {waypoint.id !== 'summit' && (
+        <>
+          <mesh position={[0.25, 0.55, 0]} castShadow>
+            <cylinderGeometry args={[0.035, 0.045, 1.1, 6]} />
+            <meshStandardMaterial color="#6b4a2e" roughness={0.9} />
+          </mesh>
+          <mesh position={[0.48, 0.92, 0]} castShadow>
+            <boxGeometry args={[0.44, 0.24, 0.02]} />
+            <meshStandardMaterial color={waypoint.color} roughness={0.8} />
+          </mesh>
+        </>
+      )}
       <Html
         position={[0.25, 1.45, 0]}
         center

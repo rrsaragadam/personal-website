@@ -57,6 +57,8 @@ export function TrailLine() {
           progress: { value: 0 },
           length: { value: LENGTH },
           light: { value: 1 },
+          time: { value: 0 },
+          summit: { value: 0 },
         },
         vertexShader: /* glsl */ `
           attribute float along;
@@ -67,7 +69,7 @@ export function TrailLine() {
           }
         `,
         fragmentShader: /* glsl */ `
-          uniform float progress, length, light;
+          uniform float progress, length, light, time, summit;
           varying float vAlong;
           void main() {
             float walked = step(vAlong, progress);
@@ -76,6 +78,11 @@ export function TrailLine() {
             vec3 ahead = vec3(0.78, 0.2, 0.16);
             vec3 behind = vec3(0.86, 0.42, 0.2);
             vec3 col = mix(ahead, behind, walked) * light;
+            // At the top, a warm glow runs up the whole route you walked.
+            float run = fract(time * 0.12);
+            float pulse = exp(-pow((vAlong - run) * 14.0, 2.0));
+            col += vec3(1.0, 0.75, 0.4) * walked * summit * (0.35 + pulse * 1.6);
+            a = max(a, walked * summit);
             gl_FragColor = vec4(col, a);
             #include <colorspace_fragment>
           }
@@ -84,8 +91,11 @@ export function TrailLine() {
     []
   )
 
-  useFrame(() => {
-    material.uniforms.progress.value = useTrail.getState().progress
+  useFrame(({ clock }) => {
+    const t = useTrail.getState().progress
+    material.uniforms.progress.value = t
+    material.uniforms.time.value = clock.elapsedTime
+    material.uniforms.summit.value = THREE.MathUtils.smoothstep(t, 0.95, 1)
     // Ink isn't lit, but it should still sit in the scene's light.
     material.uniforms.light.value = 0.35 + live.palette.ambient * 0.7
   })

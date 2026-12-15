@@ -56,7 +56,12 @@ const bump = (x: number, z: number, cx: number, cz: number, r: number) =>
 
 export function heightAt(x: number, z: number) {
   const rolling = fbm(x * 0.045 + 3, z * 0.045 + 7) * 3.2
-  const peak = bump(x, z, SUMMIT.x, SUMMIT.z, 17) * 11
+  // The peak: a broad massif topped by a sharp, craggy summit block.
+  const d = Math.hypot(x - SUMMIT.x, z - SUMMIT.z)
+  const massif = bump(x, z, SUMMIT.x, SUMMIT.z, 18) * 7
+  const spire = Math.exp(-d / 4.2) * 6
+  const crags = ridged(x * 0.24 + 2, z * 0.24 + 9) * 5 * Math.exp(-d / 6)
+  const peak = massif + spire + crags
   const shoulder = bump(x, z, SUMMIT.x - 16, SUMMIT.z + 4, 12) * 5
   const crest = ridged(x * 0.03 + 11, z * 0.03 + 5)
   const ridges = crest * 6 * bump(x, z, SUMMIT.x, SUMMIT.z, 30)

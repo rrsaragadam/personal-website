@@ -85,10 +85,10 @@ export const WAYPOINTS: Waypoint[] = [
     id: 'summit',
     t: 1,
     label: 'Summit',
-    title: 'Say hi',
+    title: 'You made it.',
     color: section('contact').color,
     notes: [
-      'You made it. The whole journal is in my pack.',
+      'Thanks for walking up. The whole journal is in my pack, and I’d love to hear from you.',
       PROFILE.links.map((l) => l.label).join(' · '),
     ],
     spread: section('contact').spread,

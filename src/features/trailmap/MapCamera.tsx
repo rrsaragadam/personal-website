@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { heightAt, SUMMIT } from './terrain'
-import { headingAt, pointAt } from './trail'
+import { pointAt } from './trail'
 import { useTrail } from './useTrail'
 
 const OVERVIEW = {
@@ -17,6 +17,15 @@ const at = new THREE.Vector3()
 const dir = new THREE.Vector3()
 const side = new THREE.Vector3()
 const UP = new THREE.Vector3(0, 1, 0)
+const peakTop = new THREE.Vector3(
+  SUMMIT.x,
+  heightAt(SUMMIT.x, SUMMIT.z),
+  SUMMIT.z
+)
+const VALLEY = new THREE.Vector3(-7, 2, 6)
+const out = new THREE.Vector3()
+const summitEye = new THREE.Vector3()
+const summitLook = new THREE.Vector3()
 const peak = new THREE.Vector3(
   SUMMIT.x,
   heightAt(SUMMIT.x, SUMMIT.z) + 4,
@@ -62,24 +71,19 @@ export function MapCamera({
     look.copy(at).addScaledVector(dir, Math.min(6, toSummit))
     look.y = at.y + 1.8
     look.lerp(peak, 0.22 * THREE.MathUtils.smoothstep(toSummit, 4, 14))
-    // On the summit itself, turn to take in the view back down the valley.
-    const top = THREE.MathUtils.smoothstep(t, 0.9, 1)
+    // On the summit: step round behind the cairn and look back over
+    // everything you've walked, the view drifting slowly side to side.
+    const top = THREE.MathUtils.smoothstep(t, 0.93, 1)
     if (top > 0) {
-      headingAt(0.97, side)
-      eye.lerp(
-        at
-          .clone()
-          .addScaledVector(side, -5)
-          .add(new THREE.Vector3(1.5, 2.6, 0)),
-        top
-      )
-      look.lerp(
-        at
-          .clone()
-          .addScaledVector(side, 14)
-          .setY(at.y - 2.5),
-        top
-      )
+      const sway = Math.sin(state.clock.elapsedTime * 0.11) * 0.16
+      out.copy(VALLEY).sub(peakTop).setY(0).normalize()
+      out.applyAxisAngle(UP, sway)
+      summitEye.copy(peakTop).addScaledVector(out, -8.5)
+      summitEye.y = peakTop.y + 4.2
+      summitLook.copy(peakTop).addScaledVector(out, 18)
+      summitLook.y = peakTop.y - 5.5
+      eye.lerp(summitEye, top)
+      look.lerp(summitLook, top)
     }
 
     // Blend from the overview over the first stretch of trail.
